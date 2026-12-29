@@ -1,0 +1,6 @@
+    1 HIT PIWO LEZAJSK CHMIELOWE 500ML BUT BZW ZYWIEC                                                     5900699100829       SZT        100.000      1.23      3.00      4.00
+    2 PIWO LEZAJSK PSZENICZNE KLAROWNE 500 ML BUT BZW ZYWIEC                                              5900699100843       SZT        100.000      1.23      3.10      4.10
+    3 PIWO LEZAJSK JASNE PELNE 500ML PUSZKA ZYWIEC                                                        5900227000867       SZT        100.000      1.23      3.20      4.19
+    4 PIWO WARKA JASNE PELNE 650ML BUTELKA BEZZWROTNA                                                     5902746640418       SZT        100.000      1.23      3.30      4.31
+    5 PIW. WARKA JASNE PELNE 5.7% 0,5L PUSZKA ALK. G-12/14G-21/14                                         5902746320020       SZT        100.000      1.23      3.39      4.40
+    6 PIWO WARKA JASNE PELNE 0,5L 5.7% BUTELKA G-6/15G-9/15G-13/15G-19/15 G-23/15                         5902746110027       SZT        100.000      1.23      3.51      4.50

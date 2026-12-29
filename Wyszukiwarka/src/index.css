@@ -1,0 +1,351 @@
+:root {
+  color-scheme: light dark;
+  --tlo: light-dark(#f3f5f8, #12151b);
+  --karta: light-dark(#ffffff, #1c212a);
+  --tekst: light-dark(#18202c, #edf0f5);
+  --drobne: light-dark(#566173, #a3aebf);
+  --linia: light-dark(#d5dbe4, #343c49);
+  --akcent: light-dark(#1d5fd1, #7db0ff);
+  --na-akcencie: light-dark(#ffffff, #0c1a30);
+  --zielony: light-dark(#157a35, #5fdc8c);
+  --czerwony: light-dark(#c42525, #ff9292);
+
+  font: 16px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--tekst);
+  background: var(--tlo);
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+p {
+  margin: 0;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px max(12px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+/* Przyciski i pola: min. 44 px wysokości (wygodne dla palca), 16 px tekstu (iPhone nie przybliża strony) */
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+  border: 1px solid var(--linia);
+  border-radius: 8px;
+  background: var(--karta);
+}
+button {
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+input,
+select {
+  width: 100%;
+  padding: 8px 12px;
+}
+:focus-visible {
+  outline: 3px solid var(--akcent);
+  outline-offset: 1px;
+}
+.glowny {
+  background: var(--akcent);
+  border-color: var(--akcent);
+  color: var(--na-akcencie);
+}
+.grozny,
+.blad {
+  color: var(--czerwony);
+}
+.sukces {
+  color: var(--zielony);
+}
+.link {
+  min-height: 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--akcent);
+  text-decoration: underline;
+}
+.drobne {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--drobne);
+}
+.przyciski {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pusto {
+  padding: 16px 8px;
+  text-align: center;
+  color: var(--drobne);
+}
+.pusto button {
+  margin-top: 12px;
+  color: var(--tekst);
+}
+
+.karta {
+  background: var(--karta);
+  border: 1px solid var(--linia);
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.zakladki {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.zakladki button {
+  background: none;
+  border-color: transparent;
+  border-bottom: 3px solid var(--linia);
+  border-radius: 0;
+  color: var(--drobne);
+}
+.zakladki [aria-current] {
+  border-bottom-color: var(--akcent);
+  color: var(--tekst);
+}
+
+.magazyny {
+  padding: 4px 14px;
+  gap: 0;
+}
+.magazyny-naglowek {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.wybor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.wybor input {
+  width: 22px;
+  min-height: 22px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--akcent);
+}
+
+.postep-opis {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin-top: 6px;
+  accent-color: var(--akcent);
+}
+
+/* Zostaje na górze ekranu przy przewijaniu listy */
+.pasek-szukania {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+  background: var(--tlo);
+}
+.pasek-szukania input {
+  flex: 1;
+  min-width: 0;
+}
+
+.filtry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.filtry button {
+  font-weight: 400;
+  padding: 8px;
+}
+.filtry [aria-pressed="true"] {
+  border-color: var(--akcent);
+  box-shadow: inset 0 0 0 1px var(--akcent);
+  font-weight: 600;
+}
+@media (min-width: 560px) {
+  .filtry {
+    grid-template-columns: repeat(4, auto);
+  }
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.produkt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linia);
+}
+.produkt-opis {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.znacznik {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.zgodne {
+  color: var(--zielony);
+}
+.niezgodne {
+  color: var(--czerwony);
+}
+.pole-stanu {
+  display: flex;
+  flex: none;
+}
+.pole-stanu input {
+  width: 72px;
+  padding: 8px 4px;
+  border-radius: 0;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.pole-stanu button {
+  width: 44px;
+  padding: 0;
+  font-size: 1.25rem;
+}
+.pole-stanu button:first-child {
+  border-radius: 8px 0 0 8px;
+  border-right: 0;
+}
+.pole-stanu button:last-child {
+  border-radius: 0 8px 8px 0;
+  border-left: 0;
+}
+.pole-stanu :focus-visible {
+  position: relative;
+}
+
+.strony {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.skaner video {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  background: #000;
+  border-radius: 8px;
+}
+.wykryty {
+  display: grid;
+  gap: 8px;
+}
+.wykryty-kod {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.raport {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.raport h1,
+.raport h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+.raport h2 {
+  margin-bottom: 8px;
+  font-size: 1.0625rem;
+}
+.raport table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.raport th,
+.raport td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--linia);
+  text-align: right;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.raport th {
+  font-size: 0.8125rem;
+  color: var(--drobne);
+}
+.raport :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --tlo: #fff;
+    font-size: 12px;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .nie-drukuj {
+    display: none;
+  }
+  .raport tr,
+  .raport h2 {
+    break-inside: avoid;
+    break-after: auto;
+  }
+  .raport h2 {
+    break-after: avoid;
+  }
+}
+
+.formularz label {
+  margin-bottom: -8px;
+}
